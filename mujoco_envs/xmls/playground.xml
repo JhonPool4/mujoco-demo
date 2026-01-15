@@ -1,0 +1,19 @@
+<mujoco model="box_with_force_sensor">
+    <compiler angle="radian" coordinate="local"/>
+    <option timestep="0.01" gravity="0 0 -9.81"/>
+    
+    <worldbody>
+        <!-- Ground plane -->
+        <geom name="floor" type="plane" size="5 5 0.1" rgba="0.8 0.8 0.8 1"/>
+
+        <!-- Box body -->
+        <body name="box" pos="0 0 1">
+            <!-- Vertical joint -->
+            <joint name="slide_z" type="slide" axis="0 0 1"/>
+
+            <geom name="foot" type="box" size="0.1 0.1 0.1" rgba="0.2 0.6 0.8 1" density="500"/>
+        
+        </body>
+    </worldbody>
+
+</mujoco>

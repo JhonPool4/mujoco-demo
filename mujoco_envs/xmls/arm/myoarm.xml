@@ -1,0 +1,14 @@
+<mujoco model="MyoArm_v0.01">
+  <include file="assets/full_myoarm_assets.xml"/>
+  <!--include file="../../myo_sim/arm/assets/myoarm_assets.xml"/-->
+  <include file="assets/myoarm_sensors.xml"/>
+  <compiler meshdir="../" texturedir="../"/>
+  
+  <worldbody>
+      <body name="full_body" pos="0 0 .5" quat="0.7071067811865475 0 0 0.7071067811865475">
+        <include file="assets/full_myoarm_body.xml"/> 
+        <!--include file="../../myo_sim/arm/assets/myoarm_body.xml"/--> 
+      </body>
+  </worldbody>
+
+</mujoco>

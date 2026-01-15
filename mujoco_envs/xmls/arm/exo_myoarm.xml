@@ -1,0 +1,26 @@
+<mujoco model="MyoArm_v0.01">
+  <include file="assets/modified_myoarm_assets.xml"/>
+  <include file="assets/myoarm_sensors.xml"/>
+  <include file="assets/exo_sensors.xml"/>
+  <compiler meshdir="../" texturedir="../"/>
+  
+  <worldbody>
+      <body name="full_body" pos="0 0 .5" quat="0.7071067811865475 0 0 0.7071067811865475">
+        <include file="assets/modified_myoarm_body.xml"/> 
+      </body>
+
+      <body name="full_exoskeleton" pos="-.2 -.15 -.1">
+        <body pos="0 0 0" name="exo_base" childclass="exoskeleton">
+          <site name="exo_base" />
+        </body>       
+        <include file="assets/exoskeleton_body_plane.xml"/>
+      </body>
+
+  </worldbody>
+
+  <equality>
+  <!--weld     body2="hand_xsens" body1="exo_end" active="true" torquescale="100"/-->
+  <connect  body1="hand_xsens" body2="exo_ee" active="true" anchor="0 0 0"/>
+  </equality>
+</mujoco>
+
